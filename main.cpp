@@ -7,9 +7,9 @@
 #include <unordered_map>
 #include <vector>
 
-enum class OderType
+enum class OrderType
 {
-    GoodTillCanecl,
+    GoodTillCancel,
     FillAndKill
 };
 
@@ -55,7 +55,7 @@ private:
 class Order 
 {
 public:
-    Order(OrderType, orderType, OrderID orderId, Side side type, OrderSide side, Price pricem Quantity quantity_
+        Order(OrderType orderType, OrderId orderId, OrderSide side, Price price, Quantity quantity)
         :orderType_{ orderType }
         , orderId_{ orderId }
         , side_{ side }
@@ -99,9 +99,10 @@ using OrderPointers = std::list<OrderPointer>;
  class OrderModify
  {
 public:
-    OrderModify(OrderId orderId, Side sidee, Price price, Quantity quantitiy)
+       OrderModify(OrderId orderId, OrderSide side, Price price, Quantity quantity)
         : orderId_{ orderId }
         , price_{ price }
+        , side_{ side }
         , quantity_{ quantity }
     { }
 
