@@ -1,3 +1,9 @@
 /.vscode
 /main
 /main.dSYM
+
+main
+*.o
+*.dSYM/
+.DS_Store
+.vscode/
