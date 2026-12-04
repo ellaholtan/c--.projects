@@ -131,7 +131,7 @@ struct TradeInfo
 class Trade
 {
 public:
-    Trade(const TradeInfo& bidTrade, cost TradeInfo& askTrade) 
+    Trade(const TradeInfo& bidTrade, const TradeInfo& askTrade) 
         : bidTrade_{ bidTrade }
         , askTrade_{ askTrade }
     { }
@@ -151,41 +151,34 @@ private:
     struct OrderEntry
     {
         OrderPointer order_{ nullptr };
-        OrderPointers::location_;
+        OrderPointers::iterator location_;
     };
     std::map<Price, OrderPointers, std::greater<Price>> bids_;
     std::map<Price, OrderPointers, std::less<Price>> asks_;
     std::unordered_map<OrderId, OrderEntry> orders_;
 
-    bool CanMatch(Side side, Price price) const
+        bool CanMatch(OrderSide side, Price price) const
     {
         if (side == OrderSide::Buy)
         {
             if (asks_.empty())
             {
                 return false;
-            const auto& bestAsk = asks_.begin
+            }
+            const auto& bestAsk = asks_.begin()->first;
             return price >= bestAsk;
-
-            }
-            else
+        }
+        else
+        {
+            if (bids_.empty())
             {
-                if (bids_.empty())
-                {
-                    return false;
-                }
-                const auto& bestBid = bids_.begin()->first;
-                return price <= bestBid;
+                return false;
             }
+            const auto& bestBid = bids_.begin()->first;
+            return price <= bestBid;
+        }
     }
 };
-
-int main()
-{
-    return 0;
-}
-
-}
 int main()
 {
     return 0;
