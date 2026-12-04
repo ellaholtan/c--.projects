@@ -87,7 +87,89 @@ private:
 using OrderPointer = std::shared_ptr<Order>;
 using OrderPointers = std::list<OrderPointer>;
 
+ class OrderModify
+ {
+public:
+    OrderModify(OrderId orderId, Side sidee, Price price, Quantity quantitiy)
+        : orderId_{ orderId }
+        , price_{ price }
+        , quantity_{ quantity }
+    { }
 
+    OrderId GetOrderId() const { return orderId_; }
+    Price GetNewPrice() const { return price_; }
+    Side GetSide() const { return side ; }
+    Quantity GetNewQuantity() const { return quantity_; }
+
+    OrderPointer ToOrderPointer(OrderType type) const
+    {
+        return std::make_shared<Order>(type, GetOrderId(), GetSide(), GetNewPrice(), GetNewQuantity());
+    }
+private:
+    OrderId orderId_;
+    Price price_;
+    Side side_;
+    Quantity quantity_;
+};
+
+struct TradeInfo
+{
+    OrderId orderId_;
+    Price price_;
+    Quantity quantity_;
+};
+
+class Trade
+{
+public:
+    Trade(const TradeInfo& bidTrade, cost TradeInfo& askTrade) 
+        : bidTrade_{ bidTrade }
+        , askTrade_{ askTrade }
+    { }
+
+    const TradeInfo& GetBidTrade() const { return bidTrade_; }
+    const TradeInfo& GetAskTrade() const { return askTrade_; }
+private:
+    TradeInfo bidTrade_;
+    TradeInfo askTrade_;
+};
+
+using Trades = std::vector<Trade>;
+
+class Orderbook
+{
+private:
+    struct OrderEntry
+    {
+        OrderPointer order_{ nullptr };
+        OrderPointers::location_;
+    };
+    std::map<Price, OrderPointers, std::greater<Price>> bids_;
+    std::map<Price, OrderPointers, std::less<Price>> asks_;
+    std::unordered_map<OrderId, OrderEntry> orders_;
+
+    bool CanMatch(Side side, Price price) const
+    {
+        if (side == OrderSide::Buy)
+        {
+            if (asks_.empty())
+            {
+                return false;
+            const auto& bestAsk = asks_.begin
+            return price >= bestAsk;
+
+            }
+            else
+            {
+                if (bids_.empty())
+                {
+                    return false;
+                }
+                const auto& bestBid = bids_.begin()->first;
+                return price <= bestBid;
+            }
+    }
+};
 
 int main()
 {
