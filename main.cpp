@@ -108,7 +108,7 @@ public:
 
     OrderId GetOrderId() const { return orderId_; }
     Price GetNewPrice() const { return price_; }
-    Side GetSide() const { return side ; }
+    OrderSide GetSide() const { return side_; }
     Quantity GetNewQuantity() const { return quantity_; }
 
     OrderPointer ToOrderPointer(OrderType type) const
@@ -118,7 +118,7 @@ public:
 private:
     OrderId orderId_;
     Price price_;
-    Side side_;
+    OrderSide side_;
     Quantity quantity_;
 };
 
